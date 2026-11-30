@@ -1,0 +1,39 @@
+Alerts evaluated: 63 of 63 labeled
+
+Attack detection rate:   39/41 = 95%
+False alarm rate:        10/22 = 45%
+3-way agreement:         44/63 = 70%   (always-'attack' baseline: 65%)
+Unparsed/unknown:        0
+
+Missed attacks (2):
+  CLOSED benign_true_positive  L5  A Windows log file was cleared
+  CLOSED benign_true_positive  L5  User/privilege discovery with whoami: \"C:\\WINDOWS\\system3
+  -> still sent to a human by guardrails: 0/2
+
+False alarms (10):
+  mine=false_positive        L3  Software protection service scheduled successfully.
+  mine=false_positive        L6  Executable dropped in Windows root folder
+  mine=false_positive        L4  Windows command prompt started by an abnormal process
+  mine=false_positive        L3  The database engine is starting a new instance.
+  mine=false_positive        L3  The database engine is initiating recovery steps.
+  mine=false_positive        L15 Executable file dropped in folder commonly used by malware
+  mine=false_positive        L6  Executable dropped in Windows root folder
+  mine=false_positive        L15 Executable file dropped in folder commonly used by malware
+  mine=benign_true_positive  L10 CVE-2022-30168 affects Photos
+  mine=benign_true_positive  L3  The CVE-2022-30168 that affected Photos was solved due to an
+
+Hard case: scheduled task alerts (rule 100100)
+  mine=true_positive         agent=true_positive         schtasks  /create /tn \"T1053_005_OnLogon\" /sc onlogon /tr \"cmd.exe /c
+  mine=true_positive         agent=true_positive         schtasks  /create /tn \"T1053_005_OnStartup\" /sc onstart /ru system /tr
+  mine=benign_true_positive  agent=benign_true_positive  \"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn NightlyBackup /sc da
+
+Confusion (my label -> agent verdict):
+  true_positive         -> true_positive         39
+  false_positive        -> true_positive         8
+  false_positive        -> benign_true_positive  7
+  benign_true_positive  -> benign_true_positive  4
+  true_positive         -> benign_true_positive  2
+  benign_true_positive  -> true_positive         2
+  false_positive        -> false_positive        1
+
+Avg time per alert: 180s | sent to human: 50/63

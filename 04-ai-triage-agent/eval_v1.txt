@@ -1,0 +1,44 @@
+Alerts evaluated: 63 of 63 labeled
+
+Attack detection rate:   38/41 = 93%
+False alarm rate:        12/22 = 55%
+3-way agreement:         43/63 = 68%   (always-'attack' baseline: 65%)
+Unparsed/unknown:        0
+
+Missed attacks (3):
+  CLOSED benign_true_positive  L3  Suspicious Windows cmd shell execution
+  CLOSED benign_true_positive  L6  Registry entry to be executed on next logon was modified usi
+  CLOSED false_positive        L3  A net.exe connection to a remote resource was started by C:\
+  -> still sent to a human by guardrails: 0/3
+
+False alarms (12):
+  mine=false_positive        L3  Service startup type was changed
+  mine=false_positive        L6  Executable dropped in Windows root folder
+  mine=false_positive        L4  Windows command prompt started by an abnormal process
+  mine=false_positive        L3  The database engine is starting a new instance.
+  mine=false_positive        L3  The database engine is replaying log file C:\Winnt\system32\
+  mine=false_positive        L3  The database engine attached a database.
+  mine=false_positive        L15 Executable file dropped in folder commonly used by malware
+  mine=false_positive        L6  Scripting file created under Windows Temp or User folder
+  mine=false_positive        L6  Executable dropped in Windows root folder
+  mine=false_positive        L15 Executable file dropped in folder commonly used by malware
+  mine=benign_true_positive  L8  Scheduled task created with schtasks: \"C:\\WINDOWS\\system3
+  mine=benign_true_positive  L3  The CVE-2022-30168 that affected Photos was solved due to an
+
+Hard case: scheduled task alerts (rule 100100)
+  mine=true_positive         agent=true_positive         schtasks  /create /tn \"T1053_005_OnLogon\" /sc onlogon /tr \"cmd.exe /c
+  mine=true_positive         agent=true_positive         schtasks  /create /tn \"T1053_005_OnStartup\" /sc onstart /ru system /tr
+  mine=benign_true_positive  agent=true_positive         \"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn NightlyBackup /sc da
+
+Confusion (my label -> agent verdict):
+  true_positive         -> true_positive         38
+  false_positive        -> true_positive         10
+  false_positive        -> benign_true_positive  4
+  benign_true_positive  -> benign_true_positive  3
+  false_positive        -> false_positive        2
+  true_positive         -> benign_true_positive  2
+  benign_true_positive  -> true_positive         2
+  true_positive         -> false_positive        1
+  benign_true_positive  -> false_positive        1
+
+Avg time per alert: 198s | sent to human: 51/63
