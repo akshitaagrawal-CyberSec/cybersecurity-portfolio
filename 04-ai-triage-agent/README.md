@@ -131,7 +131,9 @@ So the prompt alone didn't protect anything. What worked were the checks in the 
 - `alerts.py`: loads and summarizes Wazuh alerts
 - `evaluate.py`: scores the results against `labels.csv`
 - `inj_test.py`: the prompt injection test
-- `custom_rules/local_rules.xml`: the four Wazuh rules
-- `results/`: scores for v1 and v2, and the injection test output
+- `local_rules.xml`: the four custom Wazuh rules
+- `eval_v1.txt` and `eval_v2.txt`: scores for v1 and v2
+- `inj_results.txt`: output of the prompt injection test
+- `.gitignore`: keeps `.env` and raw alert data out of the repo
 
-API keys go in a `.env` file that isn't in this repo (see `.env.example`).
+API keys are kept in a local `.env` file and are not in this repo.
